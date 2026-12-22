@@ -26,6 +26,7 @@ from orbit import ApplicationBuilder, ApplicationConfig
 from orbit.plugins import ControlAction, ControlInput, ControlResult, Plugin, PluginMetadata
 from orbit.plugins.control import ControlActionRegistry
 from orbit.runtime import Runtime
+from pydantic import ValidationError
 from textual.widgets import Input, OptionList, Select
 from textual.widgets.option_list import Option
 from typer.testing import CliRunner
@@ -214,7 +215,7 @@ async def test_plugin_action_collects_typed_input_and_returns_safe_summary(targe
 
     async def inspect_region(values: dict[str, object]) -> ControlResult:
         calls.append(values)
-        return ControlResult("Region is reachable", ("status: ready",))
+        return ControlResult(summary="Region is reachable", details=("status: ready",))
 
     plugin = ReviewPlugin()
     plugin.control_actions = (
@@ -224,11 +225,11 @@ async def test_plugin_action_collects_typed_input_and_returns_safe_summary(targe
             description="Check a configured region.",
             handler=inspect_region,
             inputs=(
-                ControlInput("region", "Region name"),
-                ControlInput("credential", "Credential", kind="secret"),
+                ControlInput(id="region", label="Region name"),
+                ControlInput(id="credential", label="Credential", kind="secret"),
                 ControlInput(
-                    "mode",
-                    "Inspection mode",
+                    id="mode",
+                    label="Inspection mode",
                     kind="choice",
                     choices=("read-only", "deep"),
                     default="read-only",
@@ -281,11 +282,11 @@ async def test_plugin_action_input_validation_stays_in_form(target):
     plugin = ReviewPlugin()
     plugin.control_actions = (
         ControlAction(
-            "inspect-region",
-            "Inspect region",
-            "Read-only check.",
-            inspect_region,
-            inputs=(ControlInput("count", "Replica count", kind="integer"),),
+            id="inspect-region",
+            title="Inspect region",
+            description="Read-only check.",
+            handler=inspect_region,
+            inputs=(ControlInput(id="count", label="Replica count", kind="integer"),),
         ),
     )
     target.application.register_plugin(plugin)
@@ -316,7 +317,12 @@ async def test_disabled_plugin_actions_are_not_shown(target):
 
     plugin = ReviewPlugin()
     plugin.control_actions = (
-        ControlAction("inspect", "Inspect", "Read provider state.", inspect_provider),
+        ControlAction(
+            id="inspect",
+            title="Inspect",
+            description="Read provider state.",
+            handler=inspect_provider,
+        ),
     )
     target.application.register_plugin(plugin)
     target.application.plugins.disable("orbit-cli-review-fixture")
@@ -415,10 +421,10 @@ async def test_destructive_plugin_action_can_be_cancelled(target):
     plugin = ReviewPlugin()
     plugin.control_actions = (
         ControlAction(
-            "delete",
-            "Delete resource",
-            "Delete the configured resource.",
-            delete_resource,
+            id="delete",
+            title="Delete resource",
+            description="Delete the configured resource.",
+            handler=delete_resource,
             destructive=True,
         ),
     )
@@ -615,7 +621,7 @@ def test_destructive_action_requires_explicit_confirmation_in_contract():
         destructive=True,
     )
     assert action.destructive is True
-    with pytest.raises((AttributeError, TypeError)):
+    with pytest.raises((AttributeError, TypeError, ValidationError)):
         action.destructive = False  # type: ignore[misc]
 
 
@@ -626,7 +632,9 @@ def test_control_action_registry_rejects_invalid_batches_without_partial_registr
         return None
 
     registry = ControlActionRegistry()
-    first = ControlAction("inspect", "Inspect", "Read current status.", valid)
+    first = ControlAction(
+        id="inspect", title="Inspect", description="Read current status.", handler=valid
+    )
     with pytest.raises(ValueError, match="Duplicate plugin control action"):
         registry.register("orbit-cli-review-fixture", (first, first))
     assert registry.actions == ()
@@ -636,7 +644,7 @@ def test_control_action_registry_rejects_invalid_batches_without_partial_registr
     assert len(registry.actions) == 1
     with pytest.raises(ValueError, match="valid Orbit plugin name"):
         registry.register("invalid", ())
-    with pytest.raises(ValueError, match="bounded tuple"):
+    with pytest.raises(TypeError, match="bounded tuple"):
         registry.register("orbit-cli-review-fixture", [])  # type: ignore[arg-type]
 
 
@@ -647,10 +655,21 @@ def test_control_action_rejects_unsafe_metadata_and_non_async_handlers():
         return None
 
     with pytest.raises(ValueError, match="action IDs"):
-        ControlAction("Not Valid", "Title", "Description", callback)
+        ControlAction(id="Not Valid", title="Title", description="Description", handler=callback)
     with pytest.raises(ValueError, match="title"):
-        ControlAction("valid", "\x00", "Description", callback)
+        ControlAction(id="valid", title="\x00", description="Description", handler=callback)
     with pytest.raises(TypeError, match="async callables"):
-        ControlAction("valid", "Title", "Description", lambda: None)  # type: ignore[arg-type]
-    with pytest.raises(TypeError, match="must be a bool"):
-        ControlAction("valid", "Title", "Description", callback, destructive=1)  # type: ignore[arg-type]
+        ControlAction(
+            id="valid",
+            title="Title",
+            description="Description",
+            handler=lambda: None,  # type: ignore[arg-type]
+        )
+    with pytest.raises((TypeError, ValidationError), match="valid boolean"):
+        ControlAction(
+            id="valid",
+            title="Title",
+            description="Description",
+            handler=callback,
+            destructive=1,  # type: ignore[arg-type]
+        )
