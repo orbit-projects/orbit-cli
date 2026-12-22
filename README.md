@@ -12,7 +12,8 @@ Interactive, keyboard and mouse driven control room for Orbit applications.
 `orbit-cli` is the operator interface for the Orbit ecosystem. Developers write application and
 plugin code as usual, then use `orbit` to inspect and operate the local application through
 menus, keyboard navigation, mouse clicks, typed prompts, and bounded activity feeds. Core and
-enabled plugins own the operations; this package owns the terminal experience.
+enabled plugins own the operations; this package owns the terminal experience and is the sole
+distribution that installs the `orbit` console executable.
 
 ```bash
 python -m pip install -e ../orbit-core -e .

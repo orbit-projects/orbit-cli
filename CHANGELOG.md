@@ -11,3 +11,7 @@ All notable changes to Orbit CLI are documented here.
   Uvicorn development-server supervision.
 - Top-level scriptable Core commands remain available when this package is installed; Core's
   operator action contract stays in `orbit-core` and has no terminal UI dependencies.
+- This package is the sole owner of the installed `orbit` console executable; Core-only installs
+  require `orbit-cli` or the default `orbit-kit` distribution to use the command.
+- Plugin control actions use Core's bounded Pydantic contract; the CLI owns their terminal
+  rendering and never treats a destructive-action prompt as provider authorization.
