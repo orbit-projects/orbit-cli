@@ -12,12 +12,35 @@ source .venv/bin/activate  # Windows PowerShell: .venv\Scripts\Activate.ps1
 python -m pip install -e .
 orbit check app:application
 orbit serve app:runtime --reload
+curl http://127.0.0.1:8000/health
 ```
 
 `orbit init` writes `app.py`, package metadata, a README, and a Python `.gitignore`. The generated
-application has no provider dependencies and can be validated without network access. The command
+application has no provider dependencies and can be validated without provider access. Its `GET
+/health` route returns `{"status":"ok"}`. The command
 normalizes the directory name into a Python distribution name; `--name` can set that name
 explicitly. It fails when the destination already exists and does not replace existing files.
+
+### Install from an Orbit workspace checkout
+
+The regular quickstart assumes `orbit-kit` is available from the configured package index or is
+already installed. To use the unpublished workspace packages, run these commands from the Orbit
+workspace root, where `orbit-core`, `orbit-cli`, and `orbit-kit` are sibling directories:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate  # Windows PowerShell: .venv\Scripts\Activate.ps1
+python -m pip install -e ./orbit-core -e ./orbit-cli -e ./orbit-kit
+orbit init ./my-service
+cd my-service
+python -m pip install -e .
+orbit check app:application
+orbit serve app:runtime --reload
+curl http://127.0.0.1:8000/health
+```
+
+The editable Orbit packages satisfy the generated application's `orbit-kit` dependency without
+requiring an alpha release from a package index.
 
 Run `orbit` with no arguments. Select a local application target such as
 `examples.minimal.app:runtime`, then use arrow keys and Enter or click menu items. The target

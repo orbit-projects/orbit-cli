@@ -32,6 +32,8 @@ def test_init_creates_a_checkable_application(tmp_path: Path) -> None:
     assert "orbit check app:application" in result.output
     assert (project / ".gitignore").is_file()
     assert 'name = "sample-service"' in (project / "pyproject.toml").read_text()
+    app_source = (project / "app.py").read_text()
+    assert 'route("/health", name="health")' in app_source
     check = subprocess.run(
         [str(Path(sys.executable).with_name("orbit")), "check", "app:application"],
         cwd=project,

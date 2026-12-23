@@ -18,6 +18,7 @@ distribution that installs the `orbit` console executable.
 Start a project with `orbit init my-service`. The command creates a minimal application, a
 `pyproject.toml` that depends on `orbit-kit`, and a quickstart. It refuses to overwrite an existing
 destination. From the new directory, install the project and run `orbit check app:application`.
+For unpublished workspace packages, follow the [editable workspace quickstart](docs/cli/README.md#install-from-an-orbit-workspace-checkout).
 
 ```bash
 python -m pip install -e ../orbit-core -e .
