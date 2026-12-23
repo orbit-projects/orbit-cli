@@ -129,9 +129,15 @@ def _project_app(project_name: str) -> str:
     return f'''"""Minimal Orbit application for {project_name}."""
 
 from orbit import Application, ApplicationConfig
+from orbit.asgi import Request, Response
 from orbit.runtime import Runtime
 
 application = Application(ApplicationConfig(name="{project_name}"))
+
+@application.router.route("/health", name="health")
+async def health(_request: Request) -> Response:
+    return Response.json({{"status": "ok"}})
+
 runtime = Runtime(application)
 '''
 
@@ -152,6 +158,7 @@ orbit check app:application
 orbit serve app:runtime --reload
 ```
 
-`orbit check` validates the local composition without contacting external providers. The
-development server runs the same ASGI application exposed by `runtime`.
+`orbit check` validates the local composition without contacting external providers. The generated
+`GET /health` route responds with `{{"status":"ok"}}`; the development server runs the same ASGI
+application exposed by `runtime`.
 """
