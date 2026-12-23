@@ -15,6 +15,10 @@ menus, keyboard navigation, mouse clicks, typed prompts, and bounded activity fe
 enabled plugins own the operations; this package owns the terminal experience and is the sole
 distribution that installs the `orbit` console executable.
 
+Start a project with `orbit init my-service`. The command creates a minimal application, a
+`pyproject.toml` that depends on `orbit-kit`, and a quickstart. It refuses to overwrite an existing
+destination. From the new directory, install the project and run `orbit check app:application`.
+
 ```bash
 python -m pip install -e ../orbit-core -e .
 orbit

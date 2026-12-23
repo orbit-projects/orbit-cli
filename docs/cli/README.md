@@ -1,5 +1,24 @@
 # Interactive control room
 
+## Project scaffolding
+
+Create a minimal local project with:
+
+```bash
+orbit init my-service
+cd my-service
+python -m venv .venv
+source .venv/bin/activate  # Windows PowerShell: .venv\Scripts\Activate.ps1
+python -m pip install -e .
+orbit check app:application
+orbit serve app:runtime --reload
+```
+
+`orbit init` writes `app.py`, package metadata, a README, and a Python `.gitignore`. The generated
+application has no provider dependencies and can be validated without network access. The command
+normalizes the directory name into a Python distribution name; `--name` can set that name
+explicitly. It fails when the destination already exists and does not replace existing files.
+
 Run `orbit` with no arguments. Select a local application target such as
 `examples.minimal.app:runtime`, then use arrow keys and Enter or click menu items. The target
 imports trusted local Python code. It describes the selected local process, not a remote worker.
