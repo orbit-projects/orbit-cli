@@ -4,6 +4,7 @@ Orbit CLI provides a local interactive operator interface over Core and explicit
 plugins. It does not act as an unauthenticated remote administration plane.
 
 - [Interactive control room](cli/README.md)
+- [Project scaffolding and quickstart](cli/README.md#project-scaffolding)
 - [Architecture and package boundaries](architecture/overview.md)
 - [Development and verification](development/README.md)
 - [Operations and security](operations/README.md)
