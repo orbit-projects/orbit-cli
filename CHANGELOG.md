@@ -6,6 +6,8 @@ All notable changes to Orbit CLI are documented here.
 
 ### Added
 
+- Document the editable package installation needed to run a scaffolded application from an
+  unpublished Orbit workspace checkout.
 - `orbit init` scaffolds a minimal Orbit Kit application with a safe no-overwrite default and a
   local validation quickstart.
 - Initial alpha package with a keyboard and mouse driven local control room, typed plugin action
