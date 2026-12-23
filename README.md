@@ -28,6 +28,21 @@ orbit
 This workspace install uses the sibling Core checkout. After both distributions are published,
 install `orbit-cli` from the configured package index instead.
 
+## Supported versions
+
+The Python package supports Python 3.11 through 3.14. The CLI is currently in alpha; install it
+from the configured package index when available or use the editable workspace installation above.
+See the [development guide](docs/development/README.md) for the supported version matrix and local
+validation commands.
+
+## Scope and non-goals
+
+The CLI owns terminal interaction, project scaffolding, and dispatch for Core commands and
+explicitly registered plugin actions. It inspects and operates on a trusted application running in
+the local process. It does not discover arbitrary installed plugins, implement provider-specific
+service behavior or authorization policy, or deploy and manage remote applications. Provider
+packages and Core remain responsible for those contracts and operations.
+
 The control room loads an explicit local `module:attribute` target. It can inspect Core
 composition, configuration, routes, services, tasks, events, health, diagnostics, and registered
 plugin operations. Sensitive inputs use masked fields. Destructive plugin actions require an
