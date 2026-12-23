@@ -8,6 +8,8 @@ pytest --cov=orbit_cli --cov-report=term-missing
 ruff check .
 ruff format --check .
 mypy
+python -m pip install --upgrade 'setuptools>=84.1.0'
+pip-audit --skip-editable --progress-spinner off
 python -m build
 ```
 
