@@ -21,3 +21,7 @@ All notable changes to Orbit CLI are documented here.
   require `orbit-cli` or the default `orbit-kit` distribution to use the command.
 - Plugin control actions use Core's bounded Pydantic contract; the CLI owns their terminal
   rendering and never treats a destructive-action prompt as provider authorization.
+
+### Fixed
+
+- Set pytest-asyncio's fixture loop scope explicitly to avoid relying on a changing plugin default.
