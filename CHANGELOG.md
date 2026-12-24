@@ -6,6 +6,8 @@ All notable changes to Orbit CLI are documented here.
 
 ### Added
 
+- Install the built wheel and source distribution into isolated targets and import the installed
+  package in CI.
 - Document the editable package installation needed to run a scaffolded application from an
   unpublished Orbit workspace checkout.
 - Give scaffolded applications a local `/health` route for the documented development-server
