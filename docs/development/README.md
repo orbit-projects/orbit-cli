@@ -22,8 +22,10 @@ test this package against the public Core extension contract.
 Before publishing a release, verify the exact source revision and built package:
 
 - Require hosted Python 3.11–3.14 CI, dependency audit, and wheel/source builds on the release
-  commit. Install the built wheel in a clean environment with its published Core dependency and
-  check that the `orbit` entry point resolves from this distribution.
+  commit. CI installs the built wheel and source distribution into separate temporary targets
+  without resolving dependencies and verifies imports from those targets. Also install the wheel
+  in a clean environment with its published Core dependency and check that the `orbit` entry point
+  resolves from this distribution before publishing.
 - Inspect archive contents and metadata, including `Requires-Python`, the Core compatibility range,
   license files, and the console script. Ensure workspace-only editable paths and development tools
   are absent from runtime metadata.
