@@ -3,7 +3,7 @@ requires = ["hatchling>=1.27"]
 build-backend = "hatchling.build"
 
 [project]
-name = "orbit-cli"
+name = "orbit-projects-cli"
 version = "0.1.0a1"
 description = "Interactive operator control room for the Orbit framework ecosystem."
 readme = "README.md"
