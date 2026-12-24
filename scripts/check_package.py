@@ -24,7 +24,7 @@ import tarfile
 from pathlib import Path
 from zipfile import ZipFile
 
-_EXPECTED_NAME = "orbit-cli"
+_EXPECTED_NAME = "orbit-projects-cli"
 _EXPECTED_VERSION = "0.1.0a1"
 _EXPECTED_REQUIRES_PYTHON = {">=3.11,<3.15", "<3.15,>=3.11"}
 

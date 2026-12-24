@@ -26,7 +26,8 @@ orbit
 ```
 
 This workspace install uses the sibling Core checkout. After both distributions are published,
-install `orbit-cli` from the configured package index instead.
+install the `orbit-projects-cli` distribution from the configured package index instead. The
+`orbit` command and the `orbit_cli` Python import namespace remain unchanged.
 
 ## Supported versions
 
