@@ -311,6 +311,9 @@ class OrbitControlRoom(App[None]):
         """Load the explicit local application and show its available Core actions."""
         target = self.query_one("#target", Input).value.strip()
         status = self.query_one("#status", Static)
+        if self._application is not None:
+            status.update("A project is already loaded. Close the control room to choose another.")
+            return
         if not target:
             status.update("Enter a local application target to continue.")
             self.query_one("#target", Input).focus()
