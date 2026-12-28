@@ -112,6 +112,19 @@ async def test_control_room_picker_reports_empty_and_invalid_targets(target):
 
 
 @pytest.mark.asyncio
+async def test_control_room_does_not_replace_a_loaded_application(target):
+    """Changing the picker after load cannot orphan app-owned feeds or child processes."""
+    control_room = OrbitControlRoom("orbit_control_room_target:application")
+    async with control_room.run_test() as pilot:
+        await pilot.pause()
+        control_room.query_one("#target").value = "other_project:application"
+        await control_room._open_project()
+
+        assert control_room._application is target.application
+        assert "already loaded" in str(control_room.query_one("#status").renderable)
+
+
+@pytest.mark.asyncio
 async def test_project_picker_buttons_and_menu_dispatch(target):
     """Mouse clicks open a project and select a visible control-room menu action."""
     control_room = OrbitControlRoom()

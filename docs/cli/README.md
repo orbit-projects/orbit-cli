@@ -45,6 +45,7 @@ requiring an alpha release from a package index.
 Run `orbit` with no arguments. Select a local application target such as
 `examples.minimal.app:runtime`, then use arrow keys and Enter or click menu items. The target
 imports trusted local Python code. It describes the selected local process, not a remote worker.
+One control-room session selects one application; restart the room to inspect a different project.
 
 The control room provides Core overview and validation, services and route inspection, plugin
 inventory, redacted configuration, task and event metadata, a health/diagnostics activity feed,

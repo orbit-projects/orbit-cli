@@ -26,4 +26,6 @@ All notable changes to Orbit CLI are documented here.
 
 ### Fixed
 
+- Keep a control-room session bound to one loaded application so switching targets cannot orphan
+  its activity feed or development server.
 - Set pytest-asyncio's fixture loop scope explicitly to avoid relying on a changing plugin default.
