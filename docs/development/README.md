@@ -1,9 +1,10 @@
 # Development
 
-Install the package and its development tools in a virtual environment:
+Install Orbit Core from the package sources configured for development, then install this package
+and its development tools in a virtual environment:
 
 ```bash
-python -m pip install -e ../orbit-core -e '.[dev]'
+python -m pip install -e '.[dev]'
 pytest --cov=orbit_cli --cov-report=term-missing
 ruff check .
 ruff format --check .
@@ -24,11 +25,11 @@ Before publishing a release, verify the exact source revision and built package:
 - Require hosted Python 3.11–3.14 CI, dependency audit, and wheel/source builds on the release
   commit. CI installs the built wheel and source distribution into separate temporary targets
   without resolving dependencies and verifies imports from those targets. Also install the wheel
-  in a clean environment with its published Core dependency and check that the `orbit` entry point
+  in a clean environment with the configured Core dependency and check that the `orbit` entry point
   resolves from this distribution before publishing.
 - Inspect archive contents and metadata, including `Requires-Python`, the Core compatibility range,
-  license files, and the console script. Ensure workspace-only editable paths and development tools
-  are absent from runtime metadata.
+  license files, and the console script. Ensure local editable paths and development tools are absent
+  from runtime metadata.
 - Preserve CLI coverage for command dispatch, bounded diagnostics, scripting output and exit codes,
   scaffold generation, update/upgrade behavior, and interactive UI paths where supported. Pilot
   tests cover terminal interactions; they do not establish provider integrations or deployment
@@ -37,5 +38,5 @@ Before publishing a release, verify the exact source revision and built package:
   The CLI owns the `orbit` executable; provider-specific commands and credential behavior remain in
   their owning packages.
 - Check README installation instructions, changelog, version metadata, and supported Python range
-  against the release artifact. Test the published install path after Core is available from its
-  registry; workspace editable installation is not evidence for that path.
+  against the release artifact. Verify the install path using the package sources configured for
+  release.
