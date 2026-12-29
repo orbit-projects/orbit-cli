@@ -4,10 +4,12 @@ Contributions are welcome. Read the [package overview](README.md), [architecture
 
 ## Development
 
-Use the package-specific [development guide](docs/development/README.md). The following commands are the baseline local checks for this repository:
+Use the package-specific [development guide](docs/development/README.md) and make Orbit Core
+available from the package sources configured for development. The following commands are the
+baseline local checks for this repository:
 
 ```bash
-python -m pip install -e ../orbit-core -e '.[dev]'
+python -m pip install -e '.[dev]'
 pytest
 ruff check src tests
 ruff format --check src tests

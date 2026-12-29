@@ -18,23 +18,23 @@ distribution that installs the `orbit` console executable.
 Start a project with `orbit init my-service`. The command creates a minimal application, a
 `pyproject.toml` that depends on `orbit-kit`, and a quickstart. It refuses to overwrite an existing
 destination. From the new directory, install the project and run `orbit check app:application`.
-For unpublished workspace packages, follow the [editable workspace quickstart](docs/cli/README.md#install-from-an-orbit-workspace-checkout).
 
 ```bash
-python -m pip install -e ../orbit-core -e .
+python -m pip install -e .
+orbit init my-service
+cd my-service
+python -m pip install .
+orbit check app:application
 orbit
 ```
 
-This workspace install uses the sibling Core checkout. After both distributions are published,
-install the `orbit-projects-cli` distribution from the configured package index instead. The
-`orbit` command and the `orbit_cli` Python import namespace remain unchanged.
+Install the CLI, Core, and generated project dependencies from the package sources configured for
+your environment. The generated project declares the `orbit-kit` dependency in its metadata.
 
 ## Supported versions
 
-The Python package supports Python 3.11 through 3.14. The CLI is currently in alpha; install it
-from the configured package index when available or use the editable workspace installation above.
-See the [development guide](docs/development/README.md) for the supported version matrix and local
-validation commands.
+The Python package supports Python 3.11 through 3.14. See the
+[development guide](docs/development/README.md) for local setup and validation commands.
 
 ## Scope and non-goals
 

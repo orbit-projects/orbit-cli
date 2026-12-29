@@ -8,8 +8,8 @@ All notable changes to Orbit CLI are documented here.
 
 - Install the built wheel and source distribution into isolated targets and import the installed
   package in CI.
-- Document the editable package installation needed to run a scaffolded application from an
-  unpublished Orbit workspace checkout.
+- Document installation of a scaffolded application from the package sources configured for its
+  environment.
 - Give scaffolded applications a local `/health` route for the documented development-server
   quickstart.
 - `orbit init` scaffolds a minimal Orbit Kit application with a safe no-overwrite default and a
